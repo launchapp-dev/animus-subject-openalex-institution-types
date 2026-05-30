@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openalex-institution-types"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "OpenAlex institution types subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openalex-institution-types"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openalex.institution_type/list",
+  "openalex.institution_type/get",
+  "openalex.institution_type/schema",
+  "health/check",
+]
+subject_kinds = ["openalex.institution_type"]
+
+[[env]]
+key = "OPENALEX_INSTITUTION_TYPE_SEARCH"
+description = "Optional OpenAlex institution type search query. Defaults to education."
+required = false
+
+[[env]]
+key = "OPENALEX_API_URL"
+description = "Optional OpenAlex API base URL. Defaults to https://api.openalex.org."
+required = false
+
+[[env]]
+key = "OPENALEX_INSTITUTION_TYPE_FILTER"
+description = "Optional OpenAlex institution types filter expression."
+required = false
+
+[[env]]
+key = "OPENALEX_INSTITUTION_TYPE_SORT"
+description = "Optional OpenAlex institution types sort expression."
+required = false
+
+[[env]]
+key = "OPENALEX_INSTITUTION_TYPE_LOCAL_QUERY"
+description = "Optional local text query applied to institution types after fetch."
+required = false
+
+[[env]]
+key = "OPENALEX_INSTITUTION_TYPE_LIMIT"
+description = "Optional maximum institution type count from 1 to 100. Defaults to 25."
+required = false
+
+[[env]]
+key = "OPENALEX_MAILTO"
+description = "Optional contact email sent to OpenAlex polite pool."
+required = false
